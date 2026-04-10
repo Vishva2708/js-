@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let products = [
+        {
+          id: 1,
+          name: "shirts",
+          price: 2500,
+          category: "clothes",
+          stock: 20,
+          rating: 4.9,
+          brand: "zudio",
+          discount: 25,
+          isAvailable: true,
+          tags: ["new", "sale"],
+        },
+        {
+          id: 2,
+          name: "smartphones",
+          price: 25000,
+          category: "Electronics",
+          stock: 60,
+          rating: 5,
+          brand: "samsung",
+          discount: 30,
+          isAvailable: true,
+          tags: ["new", "sale"],
+        },
+        {
+          id: 3,
+          name: "perfume",
+          price: 2190,
+          category: "fog sprey",
+          stock: 18,
+          rating: 4.5,
+          brand: "Glam Women",
+          discount: 10,
+          isAvailable: false,
+          tags: ["new"],
+        },
+      ];
+
+      for (let key in products) {
+        console.log("products" + ":" + key);
+        console.log("Name" + ":" + products[key].name);
+        console.log("Price" + ":" + products[key].price);
+        // console.log("Stock", products[key].stock);
+        //console.log("brand", products[key].brand);
+        //console.log("Discount", products[key].discount);
+      }
+      let stoc = products.filter((stoc) => stoc.stock <= 20);
+      console.log(stoc);
+
+      let pin=products.filter((pin)=>pin.isAvailable)
+       .map((pin)=>pin.name)
+       console.log(pin);
+
+      products.sort((a, b) => a.rating - b.rating);
+      console.log(products);
+
+      let dis = products.filter((dis) => dis.discount > 15);
+      console.log(dis);
+
+      let ele = products.filter(
+        (products) => products.category === "Electronics"
+      );
+      console.log(ele);
+
+      let totalstock = products.reduce((sum, products) => {
+        return sum + products.stock;
+      }, 0);
+      console.log(totalstock);
+
+      let prin = products.find((prin) => prin.id == 2);
+      prin.price = 50000;
+      console.log(prin);
+
+      let sal = products.filter((sal) => sal.tags.includes("sale"));
+      console.log(sal);
+
+      newproducts = {
+        id: 3,
+        name: "jeans",
+        price: 2100,
+        category: "clothes",
+        stock: 31,
+        rating: 4.5,
+        brand: "baggy",
+        discount: 10,
+        isAvailable: true,
+        tags: ["new", "sale"],
+      };
+      const upadte = { ...products, newproducts };
+      console.log(upadte);
+    </script>
+  </body>
+</html>

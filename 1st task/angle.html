@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- <label for="">First Angle</label>
+    <input type="number" name="" id="fa"><br><br>
+
+    <label for="">Second Angle</label>
+    <input type="number" name="" id="sa"><br><br>
+
+    <h3 id="ang"></h3>
+    <button onclick="angle()">Third Angle</button>
+    <script>
+        function angle(){
+            let first = parseInt(document.getElementById("fa").value)
+            let second = parseInt(document.getElementById("sa").value)
+
+            let thirdAngle=180-(first+second)
+            console.log(thirdAngle);
+            document.getElementById("ang").textContent=`Third Angle: ${thirdAngle}`;
+        } 
+    </script>-->
+    <p id="hy"></p>
+    <script>
+    let fa=80, sa=90
+    let ta=180-(fa+sa)
+    document.querySelector("#hy").innerText=`third angle is: ${ta}`
+    console.log(ta);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    /*let ar=[1,2,1,2,3,4]
+    let b=[]
+
+    for(let i=0;i<ar.length;i++){
+      let duplicate=false;
+
+      for(let j=0;j<b.length;j++){
+        if(ar[i]===b[j]){
+          duplicate=true
+          break
+        }
+      }
+      if(!duplicate){
+         b[b.length]=ar[i]
+      }
+    }
+    console.log(b);*/
+
+   let n=12121
+   let res=''
+   let freq={}
+
+   while(n>0){
+    let digit=n%10
+    if(!freq[digit]){
+      freq[digit]=true
+      res=res*10+digit
+    }
+    n=parseInt(n/10)
+   }
+   console.log(res);
+  </script>
+</body>
+</html>

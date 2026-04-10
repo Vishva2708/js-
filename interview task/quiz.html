@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+
+    <style>
+      .container {
+        width: 500px;
+        text-align: center;
+      }
+      .card {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div id="start-screen">
+        <h3>Welcome to Quiz</h3>
+        <p>You have 15 seconds per question.</p>
+        <button class="btn btn-dark" id="start_btn">Start Quiz</button>
+      </div>
+
+      <div id="quiz-screen">
+        <div>
+          <span id="question_number"></span>
+          <span id="timer">15s</span>
+        </div>
+        <h3 id="question-text"></h3>
+        <div id="option"></div>
+        <button id="next_btn">Next</button>
+      </div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question: "What does HTML stand for?",
+          options: [
+            "Hyper Text Markup Language",
+            "Home Tool Markup Language",
+            "Hyperlinks and Text Markup Language",
+            "Hyper Transfer Markup Language",
+          ],
+          answer: 0,
+        },
+        {
+          question: "Which language runs in the browser?",
+          options: ["Python", "C++", "JavaScript", "Java"],
+          answer: 2,
+        },
+        {
+          question: "What does CSS stand for?",
+          options: [
+            "Cascading Style Sheets",
+            "Colorful Style Sheets",
+            "Computer Style Sheets",
+            "Creative Style System",
+          ],
+          answer: 0,
+        },
+      ];
+
+      let currentQuestion = 0;
+      let score = 0;
+    //   let timer = 15;
+      let timerInterval;
+
+      let startscreen = document.getElementById("start-screen");
+      let startbtn = document.getElementById("start_btn");
+      let nextbtn = document.getElementById("next_btn");
+      let quizbtn = document.getElementById("quiz-screen");
+
+      quizbtn.style.display = "none";
+      function showQuestion(index) {
+        const que = questions[index];
+        document.getElementById("question-text").textContent = que.question;
+
+        const questionnumber = document.getElementById("question_number");
+        questionnumber.textContent = `Q. ${index + 1} of ${questions.length}`;
+
+        let optionsContainer = document.getElementById("option");
+        optionsContainer.innerHTML = "";
+
+        que.options.forEach((opt, i) => {
+          let btn = document.createElement("button");
+          btn.textContent = opt;
+          btn.className = "btn btn-dark m-1";
+
+          btn.addEventListener("click", () => {
+            if (i === que.answer) {
+              btn.className = "btn btn-success m-1";
+              score++;
+            } else {
+              btn.className = "btn btn-danger m-1";
+            }
+            clearInterval(timerInterval);
+          });
+          optionsContainer.appendChild(btn);
+        });
+
+        let timer = 15;
+        document.getElementById("timer").textContent = `timer: ${timer}`;
+        clearInterval(timerInterval);
+
+        timerInterval = setInterval(() => {
+          timer--;
+          document.getElementById("timer").textContent = `timer :${timer}`;
+          if (timer <= 0) {
+            clearInterval(timerInterval);
+            nextQuestion();
+          }
+        }, 1000);
+      }
+
+      startbtn.addEventListener("click", () => {
+        startscreen.style.display = "none";
+        quizbtn.style.display = "block";
+        showQuestion(currentQuestion);
+      });
+
+      function nextQuestion() {
+        currentQuestion++;
+
+        if (currentQuestion < questions.length) {
+          showQuestion(currentQuestion);
+        } else {
+          quizbtn.innerHTML = `
+            <h3>Quiz complated</h3>
+            <p> score ${score} / ${questions.length}</p>
+                `;
+        }
+      }
+
+      nextbtn.addEventListener("click", () => {
+        clearInterval(timerInterval);
+        nextQuestion();
+      });
+
+      showQuestion(currentQuestion);
+    </script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

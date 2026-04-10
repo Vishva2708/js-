@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let num = 121;
+      let originalnum = num;
+      let reversenum = 0;
+
+      while (num > 0) {
+        let dig = num % 10;
+        reversenum = reversenum * 10 + dig;
+        num = parseInt(num / 10);
+      }
+      if (originalnum == reversenum) {
+        console.log("palindrome");
+      } else {
+        console.log("not palindrome");
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- <button id="sortbyCategory">Sort by category</button> -->
+
+    <select name="" id="sort_category" onchange="filterbycategory()">
+        <option value="all">all</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Wearables">Wearables</option>
+    </select>
+    <script>
+
+        let products = [
+            {
+                name: 'Laptop',
+                price: 899.99,
+                brand: 'Dell',
+                category: 'Electronics',
+                stock: 50,
+                color: 'Silver'
+            },
+            {
+                name: 'Smartphone',
+                price: 599.99,
+                brand: 'Apple',
+                category: 'Electronics',
+                stock: 30,
+                color: 'Space Gray'
+            },
+            {
+                name: 'Headphones',
+                price: 199.99,
+                brand: 'Sony',
+                category: 'Electronics',
+                stock: 75,
+                color: 'Black'
+            },
+            {
+                name: 'Tablet',
+                price: 399.99,
+                brand: 'Samsung',
+                category: 'Electronics',
+                stock: 60,
+                color: 'White'
+            },
+            {
+                name: 'Smartwatch',
+                price: 149.99,
+                brand: 'Fitbit',
+                category: 'Wearables',
+                stock: 120,
+                color: 'Pink'
+            }
+        ]
+
+        let sort_category = document.getElementById("sort_category")
+
+        filterbycategory = (category) => {
+            let filterProduct = products.filter((pro) => pro.category === category)
+            console.log(filterProduct);
+        }
+
+        let bycategory = (event) => {
+            filterbycategory(event.target.value)
+        }
+        sort_category.addEventListener("change", bycategory)
+        /*let sortby_Category = () => {
+            sortbyCategroy = products.filter((pro) => pro.category === "Wearables")
+            console.log(sortbyCategroy)
+        }
+        let sortbyCategory = document.getElementById("sortbyCategory")
+        sortbyCategory.addEventListener("click", sortby_Category)*/
+        //categroy
+        /*let sortbyCategroy = products.filter((pro) => pro.category === "Wearables")
+        console.log(sortbyCategroy);*/
+    </script>
+</body>
+
+</html>

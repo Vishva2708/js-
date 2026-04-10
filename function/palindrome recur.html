@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function ispalindrome(num, originalnum, rev = 0) {
+        if (num == 0) {
+          return rev == originalnum;
+        }
+        let ldig = num % 10;
+        rev = rev * 10 + ldig;
+
+        return ispalindrome(parseInt(num / 10), originalnum, rev);
+      }
+      let num = 121;
+      let res = ispalindrome(num, num);
+
+      if (res) {
+        console.log("palindrome");
+      } else {
+        console.log("not palindrome");
+      }
+    </script>
+  </body>
+</html>

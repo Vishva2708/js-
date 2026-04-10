@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quotes</title>
+    <style>
+      button {
+        padding: 15px 24px;
+        font-size: 18px;
+        background-color: darkcyan;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      #quote {
+        font-size: 30px;
+        color: black;
+        padding: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <button onclick="showQuote()">Show Quote</button>
+    <div id="quote"></div>
+
+    <script>
+      const quotes = [
+        "Dream big and dare to fail.",
+        "Push yourself, because no one else will do it for you.",
+        "The harder you work for something, the greater you'll feel when you achieve it.",
+        "Don't watch the clock; do what it does. Keep going.",
+        "Great things never come from comfort zones.",
+      ];
+
+      let index = 0;
+
+      function showQuote() {
+        document.getElementById("quote").textContent = quotes[index];
+        index++;
+      }
+    </script>
+  </body>
+</html>

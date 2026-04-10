@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product List</title>
+    <style>
+        input {
+            height: 30px;
+            width: 200px;
+            border: 2px solid gray;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            line-height: 50px;
+            font-size: 18px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            background: #f2f2f2;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        button {
+            margin-left: 10px;
+            padding: 5px 10px;
+            background-color: black;
+            color: white;
+            font-size: 15px;
+            border: none;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Product List Manager</h2>
+    <input type="text" id="pname" placeholder="Product Name">
+    <input type="number" id="pprice" placeholder="Price">
+    <input type="number" id="prate" placeholder="Rate (1-5)">
+    <button id="add">Add Product</button>
+
+    <ul id="productList"></ul>
+
+    <script>
+        const renderProducts = () => {
+            const productList = document.getElementById("productList");
+            productList.innerHTML = "";
+            let products = JSON.parse(localStorage.getItem("products")) || [];
+
+            products.forEach((product, index) => {
+                const li = document.createElement("li");
+                li.innerHTML = `
+                    <strong>${product.name}</strong> - ₹${product.price} - ⭐${product.rate}
+                `;
+                const editBtn = document.createElement("button");
+                editBtn.textContent = "Edit";
+                editBtn.onclick = () => editProduct(index);
+
+                const deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Delete";
+                deleteBtn.onclick = () => deleteProduct(index);
+
+                li.appendChild(editBtn);
+                li.appendChild(deleteBtn);
+
+                productList.appendChild(li);
+            });
+        };
+
+        const editProduct = (index) => {
+            let products = JSON.parse(localStorage.getItem("products")) || [];
+            const newName = prompt("Edit name:", products[index].name);
+            const newPrice = prompt("Edit price:", products[index].price);
+            const newRate = prompt("Edit rate (1-5):", products[index].rate);
+
+            if (newName && newPrice && newRate) {
+                products[index] = {
+                    name: newName.trim(),
+                    price: parseFloat(newPrice),
+                    rate: parseInt(newRate)
+                };
+                localStorage.setItem("products", JSON.stringify(products));
+                renderProducts();
+            }
+        };
+
+        const deleteProduct = (index) => {
+            let products = JSON.parse(localStorage.getItem("products")) || [];
+            products.splice(index, 1);
+            localStorage.setItem("products", JSON.stringify(products));
+            renderProducts();
+        };
+
+        document.getElementById("add").addEventListener("click", () => {
+            const name = document.getElementById("pname").value.trim();
+            const price = document.getElementById("pprice").value.trim();
+            const rate = document.getElementById("prate").value.trim();
+
+            if (name && price && rate) {
+                const products = JSON.parse(localStorage.getItem("products")) || [];
+                products.push({
+                    name: name,
+                    price: parseFloat(price),
+                    rate: parseInt(rate)
+                });
+                localStorage.setItem("products", JSON.stringify(products));
+                renderProducts();
+                document.getElementById("pname").value = "";
+                document.getElementById("pprice").value = "";
+                document.getElementById("prate").value = "";
+            }
+        });
+
+        window.onload = renderProducts;
+    </script>
+</body>
+
+</html>

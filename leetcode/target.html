@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      /*let no = [11, 3, 7, 15, 1],
+        target = 10;
+      let len = no.length;
+      for (let i = 0; i < len; i++) {
+        if (no[i] + no[i + 1] == target) {
+          console.log(i, i + 1);
+        }
+      }*/
+
+      var twosum = function(num, target) {
+  for (let i = 0; i < num.length; i++) {
+    for (let j = i + 1; j < num.length; j++) {
+      if (num[i] + num[j] == target) {
+        return [num[i], num[j]];
+      }
+    }
+  }
+  return [];
+};
+
+console.log(twosum([2, 7, 11, 15], 9)); // Output: [2, 7]
+
+    </script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function vowels(no) {
+        let vowels = "a, e,i,o, u, A,E,I,O,U";
+
+        let count = 0;
+
+        for (let i = 0; i < no.length; i++) {
+          if (vowels.includes(no[i])) {
+            count++;
+          }
+        }
+        return count;
+      }
+      let ans = vowels("vishu");
+      console.log(ans);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <input type="text" id="no" />
+    <button id="ans" onclick="con()">Add</button>
+    <script>
+      let data = [];
+
+      function con() {
+        // Get the value from the input field
+        let name = document.getElementById("no").value;
+
+        // Add the input value to the data array
+        data.push(name);
+
+        // Optionally, you can log the updated array to the console
+        console.log(data);
+
+        // Clear the input field
+        document.getElementById("no").value;
+      }
+    </script>
+  </body>
+</html>

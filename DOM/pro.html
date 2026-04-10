@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Grid</title>
+    <style>
+      .container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+        padding: 50px;
+      }
+      .card {
+        border: 1px solid #ddd;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        padding: 10px;
+        width: 300px;
+        text-align: center;
+        border-radius: 10px;
+      }
+      .card img {
+        height: 400px;
+        width: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="control">
+      <label for="searchbyname">Search By Name: </label>
+      <input type="search" id="searchinput" placeholder="Search by name" />
+      <label for="searchbyname">Filter: </label>
+      <select id="categoryfilter">
+        <option value="All">All</option>
+        <option value="Women's Clothing">Women's Clothing</option>
+        <option value="Women's Western">Women's Western</option>
+        <option value="Women's Formal">Women's Formal</option>
+        <option value="Men's Clothing">Men's Clothing</option>
+        <option value="Kids Wear">Kids Wear</option>
+        <option value="Girls Dress">Girls Dress</option>
+        <option value="Footwear">Footwear</option>
+      </select>
+    </div>
+
+    <div class="container"></div>
+    <script>
+      let products = [
+        {
+          id: 1,
+          name: "Libas Printed Cotton Kurta and Palazzo Suit Set",
+          category: "Women's Clothing",
+          image:
+            "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTF7ayEvrlsG6uTPJhkQKHQ4iGQb0PhgCRlglsPeqk65ydmVo5rO6ujR1ywD533Hc6a067DcBWGrUB4QLGDZz2nN9ZT82szyzggfEIkuiULr8eUo_5pB8B-",
+          price: 1149,
+          rate: 4.4,
+        },
+        {
+          id: 8,
+          name: "TRENDY MODERN COMFORTABLE WOMEN DRESSES",
+          category: "Women's Clothing",
+          image:
+            "https://images.meesho.com/images/products/75013827/rtbk5_512.webp",
+          price: 1149,
+          rate: 4.7,
+        },
+        {
+          id: 2,
+          name: "LITZO Women's Western Dresses",
+          category: "Women's Western",
+          image:
+            "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRpFFdRM3sLMR2e6cxBUopT5OrxhiMbAea1O_eslBTo078l4Cmoz1IHkF44ROI3KqUaQ9mcuxZhzWZYmVALQX5NclTPqzTJRto_dB6pm_rZJNsIvteTx5-rHo8",
+          price: 786,
+          rate: 4.9,
+        },
+        {
+          id: 3,
+          name: "KOTTY Women's Co-ord Blazer and Trouser Set",
+          category: "Women's Formal",
+          image:
+            "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTDCAG9evGXpGE05mDhxgCJr0-3VcdtTosZjKqYPimq7R5fg9q9ZaJj7aKPAb2qRJvy9GKGE7GPw11AAVpSQMqtBMRFdGcibvxES3fJ3h8C-8i5fkpn4sSNWtY",
+          price: 589,
+          rate: 3.4,
+        },
+        {
+          id: 4,
+          name: "Allen Solly Men's Regular Fit Polo",
+          category: "Men's Clothing",
+          image:
+            "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSW_lXIqtySRq1NDKXtSg3_aA7lVjBRRYe6l5Y8OB5VVrC34mEyk-otlasoO7J_IR8F73XHmyMNTnBxLwCI1nVB2KsoUM7sviuQoPNzR68",
+          price: 781,
+          rate: 2.9,
+        },
+        {
+          id: 5,
+          name: "Nautinati Girls Casual Top Trouser",
+          category: "Kids Wear",
+          image:
+            "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRdX3-UvDaMJjn3DhG5lfpoPoFwi2hql9DjUAxIr_25z20hAJwm-SETvxV0akNE0WGXjscmsw9Odp2eGER39jNHjqJjiATigPYlUmrVZLpfb77xvZLzVeIH",
+          price: 579,
+          rate: 3.7,
+        },
+        {
+          id: 6,
+          name: "Fashion Dream Girl's Fit & Flared Dress",
+          category: "Girls Dress",
+          image:
+            "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRq9ecjcIYLj4Bs4DIqQIViEv8lO_qCKYhF5tWumSYfreU1uFoTZXGIt0CXer1zD4qvHAJ8T33dVOwG5fYwYBGwMTX7yq8D27l0ITbF6AvtR21wDmQhjqt4TA",
+          price: 670,
+          rate: 4.6,
+        },
+        {
+          id: 7,
+          name: "Puma Men's Sneakers",
+          category: "Footwear",
+          image:
+            "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSEKSYer0lXt5zSlsK58oWL9MoEh36RADZqLt_E1GyLoNaTV5FauuWmsmIGfOF5G-m2BEm_dYaWBqVRazIs_fTH_GhU-tCxwZUUtq1SQXJDOxwhceUtTEMLZQ",
+          price: 2999,
+          rate: 4.8,
+        },
+      ];
+
+      let container = document.querySelector(".container");
+      function displayproducts(products) {
+        container.innerHTML = "";
+        products.forEach((pro) => {
+          let card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+          <img src="${pro.image}">
+          <h4>Name: ${pro.name}</h4>
+          <h4>category:${pro.category}</h4>
+          <h4>Price: ₹${pro.price}</h4>
+          <h4>Rate: ${pro.rate} </h4>
+          <h4>Category: ${pro.category}</h4>
+        `;
+          container.appendChild(card);
+        });
+      }
+      displayproducts(products);
+      let categoryfilter = document.getElementById("categoryfilter");
+      categoryfilter.addEventListener("change", () => {
+        let selected = categoryfilter.value;
+        if (selected == "All") {
+          displayproducts(products);
+        } else {
+          let filtered = products.filter((pro) => pro.category === selected);
+          displayproducts(filtered);
+        }
+      });
+
+      let searchinput = document.getElementById("searchinput");
+      searchinput.addEventListener("input", () => {
+        let key = searchinput.value.toLowerCase().trim();
+
+        let filtered = products.filter((pro) =>
+          pro.name.toLowerCase().includes(key)
+        );
+
+        displayproducts(filtered);
+      });
+    </script>
+  </body>
+</html>

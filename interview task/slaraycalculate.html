@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salary Calculator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { padding: 20px; }
+    .result { display: none; margin-top: 20px; }
+    .error { color: red; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 class="mb-4">Salary Calculator</h2>
+    <div id="form-screen">
+      <div class="mb-3">
+        <label>Basic Salary:</label>
+        <input type="number" id="basic" class="form-control" placeholder="Enter basic salary">
+        <span class="error" id="basic-error"></span>
+      </div>
+      <div class="mb-3">
+        <label>Deductions:</label>
+        <input type="number" id="deductions" class="form-control" placeholder="Enter other deductions">
+      </div>
+      <div class="mb-3">
+        <label>Tax Rate (%):</label>
+        <input type="number" id="tax" class="form-control" placeholder="Enter tax rate">
+      </div>
+
+      <button id="calculate-btn" class="btn btn-primary">Calculate</button>
+      <button id="reset-btn" class="btn btn-secondary">Reset</button>
+    </div>
+
+    <div id="result-screen" class="result card p-3">
+      <h4>Salary Breakdown</h4>
+      <p>Gross Salary: <span id="gross"></span></p>
+      <p>Total Deductions: <span id="total-deduction"></span></p>
+      <p>Net Salary: <span id="net"></span></p>
+      <button id="back-btn" class="btn btn-secondary mt-2">Back</button>
+    </div>
+  </div>
+
+  <script>
+    const basic = document.getElementById('basic');
+    const deductions = document.getElementById('deductions');
+    const tax = document.getElementById('tax');
+    const calculateBtn = document.getElementById('calculate-btn');
+    const resetBtn = document.getElementById('reset-btn');
+    const backBtn = document.getElementById('back-btn');
+
+    const formScreen = document.getElementById('form-screen');
+    const resultScreen = document.getElementById('result-screen');
+
+    const grossEl = document.getElementById('gross');
+    const totalDeductionEl = document.getElementById('total-deduction');
+    const netEl = document.getElementById('net');
+
+    const basicError = document.getElementById('basic-error');
+
+    function validateInput() {
+      if(!basic.value || Number(basic.value) < 0){
+        basicError.textContent = "Please enter a valid basic salary!";
+        return false;
+      }
+      basicError.textContent = "";
+      return true;
+    }
+
+    function calculateSalary() {
+      if(!validateInput()) return;
+
+      const b = Number(basic.value);
+      const d = Number(deductions.value) || 0;
+      const t = Number(tax.value) || 0;
+
+      const gross = b;
+      const taxAmount = (gross * t) / 100;
+      const totalDeduction = taxAmount + d;
+      const netSalary = gross - totalDeduction;
+
+      grossEl.textContent = gross.toFixed(2);
+      totalDeductionEl.textContent = totalDeduction.toFixed(2);
+      netEl.textContent = netSalary.toFixed(2);
+
+      formScreen.style.display = 'none';
+      resultScreen.style.display = 'block';
+    }
+
+    calculateBtn.addEventListener('click', calculateSalary);
+
+    resetBtn.addEventListener('click', () => {
+      basic.value = deductions.value = tax.value = '';
+      basicError.textContent = '';
+    });
+
+    backBtn.addEventListener('click', () => {
+      resultScreen.style.display = 'none';
+      formScreen.style.display = 'block';
+    });
+  </script>
+</body>
+</html>

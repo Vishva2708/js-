@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=\, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- <h1 id="hello"></h1>
+
+    <script>
+        console.log("Hello World");
+        document.getElementById("hello").textContent = "Hello World!";
+    </script> -->
+    <input type="number" id="no1"><br><br>
+    <input type="number" id="no2"><br><br>
+    <h1 id="ans"></h1>
+    <button  onclick="sum()">Addition of two Number</button>
+  <script>
+    function sum(){
+        let no1=Number(document.querySelector("#no1").value)
+        let no2=Number(document.querySelector("#no2").value)
+        
+        let res=document.getElementById("ans")
+        res.textContent=no1+no2
+        console.log(no1+no2);
+        console.log(typeof no1);
+    }
+  </script>
+  
+</body>
+</html>

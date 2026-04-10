@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+    body {
+      height: 700px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background:lightblue;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #timer {
+      font-size: 50px;
+      color: black;
+      background-color:lightcyan;
+      padding: 50px 50px;
+      border-radius: 30px;
+      text-align: center;
+    }
+  </style>
+  </head>
+  <body>
+    <h1 id="timer">Countdown starts...</h1>
+    <script>
+      function count(seconds) {
+        let remaining = seconds;
+        const timerElement = document.getElementById("timer");
+
+        const interval = setInterval(() => {
+          if (remaining >= 0) {
+            timerElement.textContent = `Time left: ${remaining}s`;
+            remaining--;
+          } else {
+            clearInterval(interval);
+            timerElement.textContent = "Time's up!";
+          }
+        }, 1000);
+      }
+      count(10);
+    </script>
+  </body>
+</html>

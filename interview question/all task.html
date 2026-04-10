@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      //flatten nested Array
+
+      /*let ar=[13,[55,[35,78],20,89],90]
+
+    let flatten=ar.flat(10)
+    console.log(flatten);*/
+
+      //first non-repeated character
+      /*   let a='vishva'
+      let b=''
+
+      for(let i=0;i<a.length;i++){
+        let count=0
+
+        for(let j=0;j<a.length;j++){
+          if(a[i]==a[j]){
+            count++
+          }
+        }
+        if(count===1){
+          b=a[i]
+          break
+        }
+      }
+      console.log(b);*/
+
+      //Capitalize First Letter of Each Word
+
+      /*let a='vishva bhatt'
+    let res=''
+    let capital=true
+
+    for(let i=0;i<a.length;i++){
+      let ch=a[i]
+      if(ch==' '){
+        res+=ch
+        capital=true
+      }else if(capital){
+        res+=ch.toUpperCase()
+        capital=false
+      }else{
+        res+=ch
+      }
+    }
+    console.log(res);*/
+
+      //second large
+      /*let ar=[24,55,68,56,78]
+    let large=0
+    let second;
+
+    for(let i=0;i<ar.length;i++){
+      if(ar[i]>large){
+        second=large
+        large=ar[i]
+      }
+    }
+    console.log(second);*/
+
+      //anagram
+      /*let a='silent'
+    let b='listen'
+    let anagram=true
+    for(let i=0;i<a.length;i++){
+      let count=0,con=0
+
+      for(let j=0;j<a.length;j++){
+        if(a[i]==a[j]){
+          count++
+        }if(a[i]==b[j]){
+          con++
+        }
+      }
+      if(count!==con){
+        anagram=false
+        break
+      }
+    }
+    console.log(anagram);*/
+
+      //custom map
+      /*let ar=[1,2,3,4,5]
+    let res=[]
+    let index=0
+
+    for(let i=0;i<ar.length;i++){
+      res[index]=ar[i]*2
+      index++
+    }
+    console.log(res);*/
+
+      //missing Element in array
+      /*let ar=[1,2,3,5,7]
+    let b=[]
+    for(let i=0;i<ar.length;i++){
+      let curent=ar[i]
+      let next=ar[i+1]
+      if(next-curent){
+        for(let j=curent+1;j<next;j++){
+          console.log(j);
+        }
+      }
+    }*/
+
+      // word count in string
+      /*let str='hello bhatt vishva u'
+
+   let b=str.trim().split('')
+   console.log(b)
+   let c=b.length
+   console.log(c);*/
+
+      //count vowels&constants
+      /*let a='vishva'
+   let b=0,c=0
+
+   for(let i=0;i<a.length;i++){
+    if(a[i]=='a'||a[i]=='e'||a[i]=='i'||a[i]=='o'||a[i]=='u'){
+      b++
+    }else{
+      c++
+    }
+   }
+   console.log('vowel',b)
+   console.log('constants',c)*/
+
+
+   //factorial
+
+   /*let fact=6
+
+   for(let i=1;i<6;i++){
+    fact*=i
+   }
+   console.log(fact);*/
+
+   //fibonacci
+
+  /* let f=0,s=1,next
+   console.log(f);
+   console.log(s);
+
+   next=f+s
+   f=s
+   s=next
+   console.log(next);*/
+
+      //armstrong Number
+
+   /*let n=153
+   let sum=0
+   let num=n
+
+   while(n>0){
+    let r=n%10
+    sum=sum+r*r*r
+    n=parseInt(n/10)
+   }
+   if(num==sum){
+    console.log("yes");
+   }else{
+    console.log("no");
+   }*/
+   //palindrome 
+
+   /*let num=12121
+   let rev=0
+   let original=num
+
+   while(num>0){
+    let dig=num%10
+    rev=rev*10+dig
+    num=parseInt(num/10)
+   }
+    if(original==rev){
+    console.log("yes");
+   }else{
+    console.log("no");
+   }*/
+     //remove duplicate String
+       
+   let str='watermelon'
+   let res=''
+   let freq={}
+
+   for(let i=0;i<str.length;i++){
+    let char=str[i]
+    if(!freq[char]){
+      freq[char]=true
+      res+=char
+    }
+   }
+   console.log(res);
+      //swap variable with third variable
+      //let a=10,b=20,temp
+
+ 
+  //console.log(b);
+    </script>
+  </body>
+</html>

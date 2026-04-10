@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    function partition(a,low,high){
+      let pivot=a[high]
+      let i=low-1;
+
+      for(let j=low;j<high;j++){
+        if(a[j]<pivot){
+          i++;
+          let temp=a[i];
+          a[i]=a[j]
+          a[j]=temp;
+        }
+      }
+      let tem=a[i+1]
+      a[i+1]=a[high]
+      a[high]=tem;
+      return i+1
+    }
+     function quicksort(a,low,high){
+      if(low<high){
+        let pivotindex=partition(a,low,high)
+        quicksort(a,low,pivotindex-1)
+        quicksort(a,pivotindex+1,high)
+      }
+     }
+     let a=[36,34,26,89,68]
+     let n=a.length;
+     quicksort(a,0,n-1)
+     console.log(a);
+  </script>
+</body>
+</html>

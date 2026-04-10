@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- <button id="sortbyage">sortbyage</button> -->
+    <input type="search" id="name" /><button id="searchingByAge">
+      searching
+    </button>
+    <script>
+      let student1 = [
+        {
+          name: "vishu",
+          age: 20,
+          grade: "a",
+        },
+        {
+          name: "vishu",
+          age: 26,
+          grade: "a",
+        },
+        {
+          name: "vishu",
+          age: 12,
+          grade: "a",
+        },
+      ];
+
+      /*let sortbyage = document.getElementById("sortbyage");
+      sortbyage.addEventListener("click", function () {
+        function compare(a, b) {
+          return a.age - b.age;
+        }
+        let ans = student1.sort(compare);
+        console.log(ans);
+      });*/
+      let searchingByAge = document
+        .getElementById("searchingByAge")
+        .addEventListener("click", display);
+        
+      function display() {
+        let name = document.getElementById("name").value;
+        let namee = name.toLocaleLowerCase();
+        console.log(namee);
+      }
+
+       let searchbyname=document.getElementById("searchbyname")
+    </script>
+  </body>
+</html>

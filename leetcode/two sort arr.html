@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <script>
+      let n1 = [1, 3, 0];
+      let n2 = [2];
+
+      let merge = [];
+      let index = 0;
+
+      //  0        3
+      for (let i = 0; i < n1.length; i++) {
+        merge[index] = n1[i]; // 0 1 2   (1,3,0)
+        index++;
+      }
+
+      //0      1
+      for (let i = 0; i < n2.length; i++) {
+        merge[index] = n2[i]; // 0(2)
+        index++;
+      }
+
+      console.log("Before sorted:", merge); //(1,3,0,2)
+
+      let n = merge.length; // 4
+
+      for (let i = 0; i < n; i++) {
+        //   i=[0,1,2,3]
+        for (let j = 0; j < n - i - 1; j++) {
+          // 0 < 4-0-1 j=[0,1,2,3]
+          // 0<2 j=[0,1]
+          if (merge[j] > merge[j + 1]) {
+            // fl=[0,1]=(1 > 3), [1,2]=3>0(swap),
+            //[2,3]=3>2(swap)= (1,0,2,3)
+            //sl= [0,1]=(1>0)(swap) = (0,1,2,3)
+            let temp = merge[j]; // 3
+            merge[j] = merge[j + 1]; // 3= 0
+            merge[j + 1] = temp; // (1, 0,3 ,2),(1,0,2,3),(0,1,2,3)
+          }
+        }
+      }
+      console.log("After sorted:", merge); // (0,1,2,3)
+      let mid;
+      if (n % 2 == 1) {
+        // 4 % 2 == 1 false
+        mid = merge[parseInt(n / 2)];
+      } else {
+        let mid1 = merge[n / 2 - 1]; // 4/2-1 2-1 = 1
+        let mid2 = merge[n / 2]; // 4/2=2
+        mid = (mid1 + mid2) / 2; //1+2/2=3/2
+      }
+
+      console.log("Mid Array:", mid);
+    </script>
+  </body>
+</html>

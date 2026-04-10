@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let arr = [5, 10, 15, 20, 25];
+      let target = 15;
+
+      let found = false;
+
+      for (let i = 0; i < arr.length; i++) {
+        if (arr[i] === target) {
+          found = true;
+          break;
+        }
+      }
+
+      if (found) {
+        console.log("Found");
+      } else {
+        console.log("Not found");
+      }
+    </script>
+  </body>
+</html>

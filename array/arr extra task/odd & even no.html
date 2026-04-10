@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" conte nt="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let arr = [9,10,11, 12, 13, 18, 14, 15, 16];
+      let odd = [];
+      let even = [];
+      let oddcount = 0;
+      let evencount = 0;
+
+      for (let i = 0; i < arr.length; i++) {
+        if (arr[i] % 2 == 0) {
+          even.push(arr[i]);
+          evencount++;
+        } else {
+          odd.push(arr[i]);
+          oddcount++;
+        }
+      }
+      console.log(odd);
+      console.log(even);
+      console.log(oddcount);
+      console.log(evencount);
+    </script>
+  </body>
+</html>

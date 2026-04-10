@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Corona API</title>
+    <style>
+      input{
+        height:30px;
+        width:200px;
+        border-radius: 10px;
+        font-size: 15px;
+      }
+      button{
+        font-size: 15px;
+        border-radius: 10px;
+        height: 30px;
+        background-color:lightblue;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Corona Report status</h2>
+    <input type="text" id="countrys" placeholder="Enter country name" />
+    <button onclick="corona()">Details</button>
+    <div
+      id="result"
+      style="
+        margin-top: 22px;
+        font-size: 20px;
+        color: red;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS',
+          sans-serif; "
+    ></div>
+    <script>
+      function corona() {
+        const country = document.getElementById("countrys").value;
+        const url = `https://disease.sh/v3/covid-19/countries/${country}`;
+
+        const xhr = new XMLHttpRequest();
+        xhr.open("GET", url, true);
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState === 4 && xhr.status === 200) {
+            const data = JSON.parse(xhr.responseText);
+            document.getElementById("result").innerHTML = `
+                <h4>Country:${data.country}</h4>
+                <h4>Total Cases: ${data.cases}</h4>
+                <h4>Recovered: ${data.recovered}</h4>
+                <h4>Deaths: ${data.deaths}</h4>
+                `;
+          } else if (xhr.readyState === 4 && xhr.status !== 200) {
+            document.getElementById("result").innerText = "Data not matched.";
+          }
+        };
+        xhr.send();
+      }
+    </script>
+  </body>
+</html>

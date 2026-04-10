@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Validation</title>
+    <style>
+      .error {
+        color: red;
+        font-size: 0.9em;
+      }
+    </style>
+  </head>
+  <body>
+    <form action="" id="myform">
+      <label>Name:</label>
+      <input type="text" name="name" id="name" />
+      <span class="error" id="nameerror"></span><br /><br />
+
+      <label>Password:</label>
+      <input type="password" name="password" id="password" />
+      <span class="error" id="passworderror"></span><br /><br />
+
+      <label>Confirm Password:</label>
+      <input type="password" name="confirmpassword" id="confirmpassword" />
+      <span class="error" id="confirmpassworderror"></span><br /><br />
+
+      <label>Email:</label>
+      <input type="email" name="email" id="email" />
+      <span class="error" id="emailerror"></span><br /><br />
+
+      <label>Hobby:</label>
+      <input type="text" name="hobby" id="hobby" />
+      <span class="error" id="hobbyerror"></span><br /><br />
+
+      <label>Date:</label>
+      <input type="date" name="date" id="date" />
+      <span class="error" id="dateerror"></span><br /><br />
+
+      <label>Gender:</label>
+      <select name="gender" id="gender">
+        <option value="gender">Gender</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+        <option value="other">Other</option>
+      </select>
+      <span class="error" id="gendererror"></span><br /><br />
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <script>
+      document
+        .getElementById("myform")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+          let isValid = true;
+
+          const validationRules = {
+            name: (value) => value.trim() !== "" && value.length >= 5,
+            password: (value) => value.length >= 6,
+            confirmpassword: (value) =>
+              value === document.getElementById("password").value,
+            date: (value) => value !== "",
+            hobby: (value) => value.trim() !== "",
+            email: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value),
+            gender: (value) => value !== "gender",
+          };
+
+          const errorMessages = {
+            name: "Name must be at least 5 characters.",
+            password: "Password must be at least 6 characters.",
+            confirmpassword: "Passwords do not match.",
+            email: "Please enter a valid email address.",
+            hobby: "Hobby is required.",
+            date: "Please select a date.",
+            gender: "Please select a gender.",
+          };
+
+          document.querySelectorAll(".error").forEach(function (el) {
+          el.textContent = "";
+          });
+
+          for (let field in validationRules) {
+            const inputElement = document.getElementById(field);
+            const value = inputElement ? inputElement.value : "";
+            const isFieldValid = validationRules[field](value);
+
+            if (!isFieldValid) {
+              document.getElementById(field + "error").textContent =
+                errorMessages[field];
+              isValid = false;
+            }
+          }
+          if (isValid) {
+            alert("Form submitted successfully!");
+          }
+        });
+    </script>
+  </body>
+</html>

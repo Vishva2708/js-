@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Products</title>
+  <style>
+    .container {
+      display: flex;
+      gap: 20px;
+      text-align: center;
+      justify-content: center;
+      padding: 50px;
+    }
+    .container div {
+      box-shadow: 0 0 10px gray;
+      padding: 20px;
+    }
+    .container img {
+      height: 200px;
+      width: 200px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Products</h1>
+
+  <div class="container"></div>
+  <a href="cart.html"></a>
+
+  <script>
+    let products = [
+      {
+        id: 1,
+        name: "T-Shirt",
+        price: 500,
+        description: "Nice T-Shirt",
+        image: "https://m.media-amazon.com/images/I/617PnLmffNL._AC_UL480_FMwebp_QL65_.jpg"
+      },
+      {
+        id: 2,
+        name: "Shirt",
+        price: 300,
+        description: "Formal Shirt",
+        image: "https://m.media-amazon.com/images/I/71Wmk89ALXL._AC_UL480_FMwebp_QL65_.jpg"
+      },
+      {
+        id: 3,
+        name: "Headphone",
+        price: 3000,
+        description: "High Quality Headphones",
+        image: "https://plus.unsplash.com/premium_photo-1678099940967-73fe30680949?fm=jpg&q=60&w=3000"
+      }
+    ];
+
+    let container = document.querySelector(".container");
+
+    products.forEach(product => {
+      let card = document.createElement("div");
+      card.innerHTML = `
+        <img src="${product.image}">
+        <h2>${product.name}</h2>
+        <p>₹${product.price}</p>
+        <p>${product.description}</p>
+        <button onclick='addToCart(${JSON.stringify(product)})'>Add to Cart</button>
+      `;
+      container.appendChild(card);
+    });
+
+    function addToCart(product) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push(product);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`${product.name} added to cart`);
+    }
+  </script>
+</body>
+</html>

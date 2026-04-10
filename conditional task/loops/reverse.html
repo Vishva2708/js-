@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let no = 1234;
+      let rev = 0;
+
+      while (no > 0) {
+        let dig = no % 10;
+        rev = rev * 10 + dig;
+        no = parseInt(no / 10);
+      }
+      console.log(rev);
+    </script>
+  </body>
+</html>

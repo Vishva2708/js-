@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dog Api</title>
+  </head>
+  <body>
+    <h2>Dog Details</h2>
+    <button onclick="DogImage()">Show Dog</button>
+    <div id="dog"></div>
+
+    <script>
+      function DogImage() {
+        const url = "https://dog.ceo/api/breeds/image/random";
+        const xhr = new XMLHttpRequest();
+
+        xhr.open("GET", url, true);
+
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState === 4 && xhr.status === 200) {
+            const response = JSON.parse(xhr.responseText);
+            document.getElementById("dog").innerHTML = `
+            <img src="${response.message}" alt="Dog image" width="400"/>`;
+          } else if (xhr.readyState === 4 && xhr.status !== 200) {
+            document.getElementById("dog").innerHTML ="<p>Failed to fetch dog image. Please try again.</p>";
+          }
+        };
+        xhr.send();
+      }
+    </script>
+  </body>
+</html>

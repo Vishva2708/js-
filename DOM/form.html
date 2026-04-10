@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+    <style>
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <form action="" id="myform">
+        <label for="name">NAME</label>
+        <input type="text" name="name" id="name">
+        <span class="error" id="NameError"></span><br><br>
+
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password">
+        <span class="error" id="PasswordError"></span><br><br>
+
+        <label for="currentpassword">Confirm Password</label>
+        <input type="password" name="currentpassword" id="currentpassword">
+        <span class="error" id="CurrentPasswordError"></span><br><br>
+
+        <label for="email">Email</label>
+        <input type="email" name="email" id="email">
+        <span class="error" id="EmailError"></span><br><br>
+
+        <label for="date">Date</label>
+        <input type="date" name="date" id="date">
+        <span class="error" id="DateError"></span><br><br>
+
+        <label for="hobby">Hobby</label>
+        <input type="text" name="hobby" id="hobby">
+        <span class="error" id="HobbyError"></span><br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+    <script>
+        document.getElementById("myform").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            // Clear previous errors
+            document.getElementById("NameError").textContent = "";
+            document.getElementById("PasswordError").textContent = "";
+            document.getElementById("CurrentPasswordError").textContent = "";
+            document.getElementById("EmailError").textContent = "";
+            document.getElementById("DateError").textContent = "";
+            document.getElementById("HobbyError").textContent = "";
+
+            // Get values
+            const name = document.getElementById("name").value;
+            const password = document.getElementById("password").value;
+            const currentpassword = document.getElementById("currentpassword").value;
+            const email = document.getElementById("email").value;
+            const date = document.getElementById("date").value;
+            const hobby = document.getElementById("hobby").value;
+
+            let isValid = true;
+
+            if (name.length <= 3) {
+                document.getElementById("NameError").textContent = "Name must be at least 4 characters.";
+                isValid = false;
+            }
+
+            if (!validateEmail(email)) {
+                document.getElementById("EmailError").textContent = "Invalid email address.";
+                isValid = false;
+            }
+
+            if (password.length < 6) {
+                document.getElementById("PasswordError").textContent = "Password must be at least 6 characters.";
+                isValid = false;
+            }
+
+            if (password !== currentpassword) {
+                document.getElementById("CurrentPasswordError").textContent = "Passwords do not match.";
+                isValid = false;
+            }
+
+            if (date === "") {
+                document.getElementById("DateError").textContent = "Date is required.";
+                isValid = false;
+            }
+
+            if (hobby === "") {
+                document.getElementById("HobbyError").textContent = "Hobby is required.";
+                isValid = false;
+            }
+
+            if (isValid) {
+                console.log("Form is valid. Proceeding with submission...");
+            }
+        });
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+    </script>
+</body>
+
+</html>

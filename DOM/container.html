@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .p1 {
+        color: rgb(240, 236, 243);
+        background-color: rgb(175, 64, 64);
+        font-size: 30px;
+        padding: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container"></div>
+    <script>
+      let container = document.querySelector(".container");
+      let para = document.createElement("div");
+      container.appendChild(para);
+      para.textContent = "hello hyy ";
+      para.setAttribute("class", "p1");
+      console.log(container);
+    </script>
+  </body>
+</html>

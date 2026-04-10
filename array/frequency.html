@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let arr = [1, 2, 2, 3, 1, 4, 2, 1];
+      let freq = {}; // Empty object to store count
+
+      for (let i = 0; i < arr.length; i++) {
+        let num = arr[i];
+
+        if (freq[num] === undefined) {
+          freq[num] = 1; // First time
+        } else {
+          freq[num] += 1; // Already present
+        }
+      }
+
+      console.log(freq);
+    </script>
+  </body>
+</html>

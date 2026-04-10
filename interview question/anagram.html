@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let a='silent'
+        let b='listen'
+
+        let anagram=true
+
+        for(let i=0;i<a.length;i++){
+            let count=0,con=0
+
+            for(let j=0;j<a.length;j++){
+                if(a[i]==a[j]){
+                    count++
+                }if(a[i]==b[j]){
+                    con++
+                }
+            }
+            if(count!==con){
+                anagram=false
+                break
+            }
+        }
+        console.log(anagram);
+
+    </script>
+</body>
+</html>

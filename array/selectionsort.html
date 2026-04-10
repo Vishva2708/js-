@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    let a=[46,78,56,14,6,10]
+
+    for(let i=0;i<a.length;i++){
+      let min=i
+
+      for(let j=i+1;j<a.length;j++){
+        if(a[j]<a[min]){
+          min=j
+        }
+      }
+      let tem=a[i]
+      a[i]=a[min]
+      a[min]=tem
+    }
+    console.log(a);
+  </script>
+</body>
+</html>

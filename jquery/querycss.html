@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+      integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <style>
+      .main {
+        color: white;
+        background-color: blue;
+        text-align: center;
+        height: 200px;
+        width: 200px;
+        padding-top: 50px;
+      }
+       .min {
+        color: white;
+        background-color:yellowgreen;
+        text-align: center;
+        margin-top: 20px;
+        height: 200px;
+        width: 200px;
+        padding-top: 50px;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      $(document).ready(function () {
+        $("button").click(function()  {
+          $(".main").slideToggle(2000);
+        });
+      });
+      $(document).ready(function () {
+        $("button").click(function()  {
+          $(".min").slideToggle(2000);
+        });
+      });
+    </script>
+
+      <button>Click</button>
+    <div class="main">
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusantium,
+        facilis.
+      </p>
+       <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusantium,
+        facilis.
+      </p>
+    </div>
+    <div class="min">
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusantium,
+        facilis.
+      </p>
+       <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusantium,
+        facilis.
+      </p>
+    </div>
+  </body>
+</html>
+

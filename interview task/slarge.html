@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let ar=[23,46,57,78]
+        let large=0
+        let second;
+
+        for(let i=0;i<ar.length;i++){
+            if(ar[i]>large){
+                second=large
+                large=ar[i]
+            }
+        }
+        console.log(second);
+    </script>
+</body>
+</html>

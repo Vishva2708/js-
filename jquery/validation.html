@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/jquery.validation/1.19.5/jquery.validate.min.js"></script>
+  </head>
+  <body>
+    <form id="myForm">
+      <label for="name">Name</label>
+      <input type="text" name="name" id="name" required />
+
+      <label for="email">Email</label>
+      <input type="email" name="email" id="email" required />
+
+      <button type="submit">Submit</button>
+    </form>
+    <script>
+      $(document).ready(function () {
+        $("#myForm").validate({
+          rules: {
+            name: {
+              required: true,
+              minlength: 3,
+            },
+            email: {
+              required: true,
+              email: true,
+            },
+          },
+          messages: {
+            name: {
+              required: "Please enter your name",
+              minlength: "Your name must be at least 3 characters long",
+            },
+            email: {
+              required: "Please enter your email",
+              email: "Please enter a valid email address",
+            },
+          },
+          submitHandler: function (form) {
+            alert("Form submitted successfully!");
+            form.submit(); // or use AJAX here
+          },
+        });
+      });
+    </script>
+  </body>
+</html>

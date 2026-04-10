@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Product List</title>
+  <style>
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 0;
+      margin: 0;
+    }
+    li {
+      list-style: none;
+      border: 1px solid #ccc;
+      margin: 10px;
+      padding: 10px;
+      width: 250px;
+      box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    }
+    img {
+      width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>Product List</h1>
+  <ul id="productList"></ul>
+
+  <script>
+    fetch('productjson.json')
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Network response was not ok ' + response.statusText);
+        }
+        return response.json();
+      })
+      .then(products => {
+        const list = document.getElementById('productList');
+        products.forEach(product => {
+          const item = document.createElement('li');
+          const image = product.image || 'https://via.placeholder.com/250x150';
+
+          item.innerHTML = `
+            <img src="${image}" alt="${product.name}" />
+            <h3>${product.name}</h3>
+            <p><strong>Price:</strong> $${product.price}</p>
+            <p>${product.description}</p>
+            <p><em>${product.category}</em></p>
+          `;
+          list.appendChild(item);
+        });
+      })
+      .catch(error => {
+        console.error('Error loading products:', error);
+        document.getElementById('productList').textContent = 'Failed to load products.';
+      });
+  </script>
+</body>
+</html>

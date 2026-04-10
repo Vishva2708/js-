@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let no = 1234;
+      let last = no % 10;
+      let first = no;
+
+      while (first >= 10) {
+        first = parseInt(first / 10); 
+      }
+      let sum = first + last;
+      console.log("first digit", first);
+      console.log("last digit", last);
+      console.log("sum is", sum);
+    </script>
+  </body>
+</html>

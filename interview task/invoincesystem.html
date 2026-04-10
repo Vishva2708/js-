@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invoice Calculator</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  body { padding: 20px; }
+  .error { color: red; font-size: 0.9rem; }
+  table { margin-top: 20px; }
+  th, td { text-align: center; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2 class="mb-4">Invoice System</h2>
+
+  <div id="item-form">
+    <div class="row mb-2">
+      <div class="col">
+        <input type="text" id="item-name" class="form-control" placeholder="Item Name">
+      </div>
+      <div class="col">
+        <input type="number" id="quantity" class="form-control" placeholder="Quantity">
+      </div>
+      <div class="col">
+        <input type="number" id="price" class="form-control" placeholder="Price per Unit">
+      </div>
+      <div class="col">
+        <input type="number" id="discount" class="form-control" placeholder="Discount % (optional)">
+      </div>
+      <div class="col">
+        <button id="add-item" class="btn btn-success">Add Item</button>
+      </div>
+    </div>
+    <span class="error" id="item-error"></span>
+  </div>
+
+  <table class="table table-bordered" id="invoice-table">
+    <thead>
+      <tr>
+        <th>Item Name</th>
+        <th>Quantity</th>
+        <th>Price/Unit</th>
+        <th>Discount (%)</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+
+  <div class="mt-3">
+    <p>Subtotal: $<span id="subtotal">0</span></p>
+    <p>Total Discounts: $<span id="total-discount">0</span></p>
+    <p>Tax (10%): $<span id="tax">0</span></p>
+    <p><strong>Grand Total: $<span id="grand-total">0</span></strong></p>
+  </div>
+
+  <button id="reset-btn" class="btn btn-secondary mt-2">Reset Invoice</button>
+</div>
+
+<script>
+let items = [];
+
+const itemName = document.getElementById('item-name');
+const quantity = document.getElementById('quantity');
+const price = document.getElementById('price');
+const discount = document.getElementById('discount');
+const addItemBtn = document.getElementById('add-item');
+const itemError = document.getElementById('item-error');
+const invoiceTable = document.querySelector('#invoice-table tbody');
+
+const subtotalEl = document.getElementById('subtotal');
+const totalDiscountEl = document.getElementById('total-discount');
+const taxEl = document.getElementById('tax');
+const grandTotalEl = document.getElementById('grand-total');
+
+function updateInvoice() {
+  invoiceTable.innerHTML = '';
+  let subtotal = 0;
+  let totalDiscount = 0;
+
+  items.forEach(item => {
+    const row = document.createElement('tr');
+    const itemTotal = item.quantity * item.price;
+    const itemDiscount = itemTotal * (item.discount / 100);
+    const finalTotal = itemTotal - itemDiscount;
+
+    subtotal += itemTotal;
+    totalDiscount += itemDiscount;
+
+    row.innerHTML = `
+      <td>${item.name}</td>
+      <td>${item.quantity}</td>
+      <td>${item.price.toFixed(2)}</td>
+      <td>${item.discount}</td>
+      <td>${finalTotal.toFixed(2)}</td>
+    `;
+    invoiceTable.appendChild(row);
+  });
+
+  const tax = (subtotal - totalDiscount) * 0.1;
+  const grandTotal = subtotal - totalDiscount + tax;
+
+  subtotalEl.textContent = subtotal.toFixed(2);
+  totalDiscountEl.textContent = totalDiscount.toFixed(2);
+  taxEl.textContent = tax.toFixed(2);
+  grandTotalEl.textContent = grandTotal.toFixed(2);
+}
+
+addItemBtn.addEventListener('click', () => {
+  const name = itemName.value.trim();
+  const qty = Number(quantity.value);
+  const prc = Number(price.value);
+  const disc = Number(discount.value) || 0;
+
+  if(!name || qty <= 0 || prc <= 0 || disc < 0 || disc > 100){
+    itemError.textContent = "Please enter valid values (discount 0-100%).";
+    return;
+  }
+  itemError.textContent = "";
+
+  items.push({name, quantity: qty, price: prc, discount: disc});
+  itemName.value = quantity.value = price.value = discount.value = '';
+  updateInvoice();
+});
+
+document.getElementById('reset-btn').addEventListener('click', ()=>{
+  items = [];
+  invoiceTable.innerHTML = '';
+  subtotalEl.textContent = '0';
+  totalDiscountEl.textContent = '0';
+  taxEl.textContent = '0';
+  grandTotalEl.textContent = '0';
+  itemName.value = quantity.value = price.value = discount.value = '';
+});
+</script>
+</body>
+</html>

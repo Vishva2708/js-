@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Product List</title>
+  <style>
+    #controls {
+      margin-bottom: 20px;
+    }
+    .product {
+      border: 1px solid #ccc;
+      padding: 10px;
+      width: 150px;
+      text-align: center;
+    }
+    #product-list {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <h2>Product List</h2>
+
+  <div id="controls">
+    <label>Search: 
+      <input type="text" id="searchInput" placeholder="Search by name" />
+    </label>
+
+    <label>Category: 
+      <select id="categoryFilter">
+        <option value="all">All</option>
+        <option value="Fruits">Fruits</option>
+        <option value="Vegetables">Vegetables</option>
+      </select>
+    </label>
+
+    <label>Sort by Price: 
+      <select id="sortOrder">
+        <option value="asc">Low to High</option>
+        <option value="desc">High to Low</option>
+      </select>
+    </label>
+  </div>
+
+  <div id="product-list"></div>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        name: "Apple",
+        category: "Fruits",
+        price: 30,
+        image: "https://via.placeholder.com/100?text=Apple"
+      },
+      {
+        id: 2,
+        name: "Carrot",
+        category: "Vegetables",
+        price: 10,
+        image: "https://via.placeholder.com/100?text=Carrot"
+      },
+      {
+        id: 3,
+        name: "Banana",
+        category: "Fruits",
+        price: 20,
+        image: "https://via.placeholder.com/100?text=Banana"
+      },
+      {
+        id: 4,
+        name: "Broccoli",
+        category: "Vegetables",
+        price: 25,
+        image: "https://via.placeholder.com/100?text=Broccoli"
+      }
+    ];
+
+    const productList = document.getElementById("product-list");
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const sortOrder = document.getElementById("sortOrder");
+
+    function displayProducts(items) {
+      productList.innerHTML = "";
+      items.forEach(product => {
+        const div = document.createElement("div");
+        div.className = "product";
+        div.innerHTML = `
+          <img src="${product.image}" width="100" height="100" alt="${product.name}" />
+          <h4>${product.name}</h4>
+          <p>${product.category}</p>
+          <p>₹${product.price}</p>
+        `;
+        productList.appendChild(div);
+      });
+    }
+
+    function filterSearchSortProducts() {
+      const searchText = searchInput.value.toLowerCase();
+      const selectedCategory = categoryFilter.value;
+      const selectedSort = sortOrder.value;
+
+      let filtered = products.filter(product => {
+        const matchesCategory = selectedCategory === "all" || product.category === selectedCategory;
+        const matchesSearch = product.name.toLowerCase().includes(searchText);
+        return matchesCategory && matchesSearch;
+      });
+
+      filtered.sort((a, b) => {
+        return selectedSort === "asc" ? a.price - b.price : b.price - a.price;
+      });
+
+      displayProducts(filtered);
+    }
+
+    // Event listeners
+    searchInput.addEventListener("input", filterSearchSortProducts);
+    categoryFilter.addEventListener("change", filterSearchSortProducts);
+    sortOrder.addEventListener("change", filterSearchSortProducts);
+
+    // Initial display
+    displayProducts(products);
+  </script>
+</body>
+</html>

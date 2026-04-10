@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      class BankAccount {
+        constructor(accountnumber, balance) {
+          this.accountnumber = accountnumber;
+          this.balance = balance;
+        }
+        deposit(amount) {
+          this.balance += amount;
+        }
+        withdraw(amount) {
+          this.balance -= amount;
+        }
+        display() {
+          console.log(`accountnumber$${this.accountnumber}`);
+          console.log(`total balance$${this.balance}`);
+        }
+      }
+      const Bank = new BankAccount("12345678", 800);
+      Bank.deposit(600);
+      Bank.withdraw(400);
+      Bank.display();
+    </script>
+  </body>
+</html>

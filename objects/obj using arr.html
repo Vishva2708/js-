@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let user = [
+        {
+          id: 1,
+          name: "test",
+          con: 1478,
+          age: 18,
+        },
+        {
+          id: 2,
+          name: "vishu",
+          con: 1248,
+          age: 21,
+        },
+        {
+          id: 3,
+          name: "vishva",
+          con: 4788,
+          age: 24,
+        },
+      ];
+      let num = user.filter((ul) => ul.age > 20);
+      console.log(num);
+
+      let nic = user.map((u) => {
+        console.log(u.name);
+      });
+
+      let mig = user.forEach((n) => {
+        console.log(n.id);
+      });
+      /*console.log(user[0].con)
+        console.log(user[1])
+        console.log(user[2])*/
+    </script>
+  </body>
+</html>

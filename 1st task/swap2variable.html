@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- <label for="">first number</label>
+    <input type="number" id="fno"><br><br>
+    <label for="">second number</label>
+    <input type="number" id="sno"><br><br> -->
+
+    <h3 id="ans"></h3>
+    <!-- <button onclick="swap()">swap two variable</button> -->
+
+    <script>
+        /*function swap(){
+       let firstNum=document.getElementById("fno").value
+       let secondNum=document.getElementById("sno").value
+
+        let swap=firstNum
+        firstNum=secondNum
+        secondNum=swap
+        console.log(firstNum);
+        console.log(secondNum);
+        document.getElementById("ans").textContent = `After Swap: ${firstNum}, ${secondNum}`;
+        }*/
+        let fno=12
+        let sno=24
+
+        let swap=fno
+        fno=sno
+        sno=swap
+        console.log(fno);
+        console.log(sno);
+
+        document.getElementById("ans").innerHTML=`First num:${fno},   Second num:${sno}`
+    </script>
+</body>
+</html>

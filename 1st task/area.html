@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- <label for="length">length:</label>
+    <input type="number" id="length" placeholder="enter the length :"><br><br>
+
+    <label for="width">width:</label>
+    <input type="number" id="width" placeholder="enter the width :"><br><br>
+
+    <h2 id="ans"></h2>
+    <button onclick="calculatearea()">calculatearea</button>
+    <script>
+        function calculatearea(){
+            let length=parseInt(document.getElementById("length").value)
+            let width=parseInt(document.getElementById("width").value)
+
+            let area=length*width
+            perimeter=2*(length+width);
+            console.log(area,perimeter);
+
+ document.getElementById("ans").textContent = `Area: ${area}, Perimeter: ${perimeter}`;
+
+
+        }
+    </script> -->
+    <p id="hello"></p>
+    <script>
+      let length = 50,
+      width = 28;
+      let area = length * width;
+      let perimeter = 2 * (length + width);
+      document.querySelector(
+        "#hello"
+       ).innerHTML = `Area:${area},perimeter:${perimeter}`;
+      console.log(area);
+      console.log(perimeter);
+    </script>
+  </body>
+</html>

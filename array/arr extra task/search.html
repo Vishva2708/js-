@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let arr = [1, 3, 4, 5, 6, 8, 9];
+      let target = 3;
+      let index = false;
+
+      for (let i = 0; i < arr.length; i++) {
+        if (arr[i] == target) {
+          index = true;
+          break;
+        }
+      }
+      if (index != false) {
+        console.log("found the target in array");
+      } else {
+        console.log("not found the target in array");
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1 id="hyy"></h1>
+    <!-- <p id="num">Lorem ipsum dolor, sit amet consectetur adipisicing elit. A, minus.</p>
+    </h1>
+    <h1 class="hy">welcome
+        <p id="num">Lorem ipsum dolor, sit amet consectetur adipisicing elit. A, minus.</p>
+        </h1>  -->
+
+    <!-- <p id="num">Lorem ipsum dolor, sit amet consectetur adipisicing elit. A, minus.</p> -->
+
+    <button id="add">ADD</button>
+
+    <script>
+      /*let f=document.getElementsByClassName("hyy")
+      let n= document.querySelectorAll("#num")
+      console.log(n);
+       let h=document.getElementsByClassName("hyy")
+       let him=h[0]
+       console.log(him);
+       let nim=document.querySelector("h1 p").innerHTML
+       console.log(nim);
+       let heading=document.getElementById("num").innerHTML
+       console.log(heading);*/
+
+      let btn = document.querySelector("#add").innerHTML;
+      btn = addEventListener("click", function () {
+        let f = (document.getElementById("hyy").innerHTML = "welcome");
+        console.log(f);
+      });
+    </script>
+  </body>
+</html>

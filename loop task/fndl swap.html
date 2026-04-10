@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let fd,ld,swap
+        let n=Number(prompt("Enter the number"))
+        ld=n%10
+        fd=n 
+        while(fd>10){
+            fd=parseInt(fd/10)
+        }
+        console.log(" before first digit",fd);
+        console.log(" before last digit",ld);
+        let num=fd
+        fd=ld
+        ld=num
+        console.log("after swap");
+        console.log("after first digit",fd);
+        console.log("after last digit",ld);
+    </script>
+</body>
+</html>

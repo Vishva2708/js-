@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Book</title>
+    <style>
+        input {
+            height: 20px;
+            width: 200px;
+            border: 2px solid gray;
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Recipe Book</h2>
+    <input type="text" id="title" placeholder="Recipe Title"><br>
+    <input type="text" id="ingredients" placeholder="Ingredients"><br>
+    <input type="text" id="instructions" placeholder="Instructions"><br>
+    <button id="add">Add Recipe</button>
+    <div id="container"></div>
+
+    <script>
+        const addBtn = document.getElementById("add");
+        const container = document.getElementById("container");
+
+        function Recipes() {
+            const recipes = JSON.parse(localStorage.getItem("recipes")) || [];
+            container.innerHTML = "";
+
+            recipes.forEach((recipe, index) => {
+                const card = document.createElement("div");
+                card.className = "card";
+                card.innerHTML = `
+                    <h3>Title: ${recipe.title}</h3>
+                    <p>Ingredients: ${recipe.ingredients}</p>
+                    <p>Instructions: ${recipe.instructions}</p>
+                `;
+
+                const editBtn = document.createElement("button");
+                editBtn.textContent = "Edit";
+                editBtn.className = "edit-btn";
+                editBtn.onclick = () => editRecipe(index);
+
+                const deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Delete";
+                deleteBtn.className = "delete-btn";
+                deleteBtn.onclick = () => deleteRecipe(index);
+
+                card.appendChild(editBtn);
+                card.appendChild(deleteBtn);
+                container.appendChild(card);
+            });
+        }
+
+        function editRecipe(index) {
+            const recipes = JSON.parse(localStorage.getItem("recipes")) || [];
+            const recipe = recipes[index];
+
+            const newTitle = prompt("Edit Title:", recipe.title);
+            const newIngredients = prompt("Edit Ingredients:", recipe.ingredients);
+            const newInstructions = prompt("Edit Instructions:", recipe.instructions);
+
+            if (newTitle && newIngredients && newInstructions) {
+                recipes[index] = {
+                    title: newTitle,
+                    ingredients: newIngredients,
+                    instructions: newInstructions
+                };
+                localStorage.setItem("recipes", JSON.stringify(recipes));
+                Recipes();
+            }
+        }
+
+        function deleteRecipe(index) {
+            const recipes = JSON.parse(localStorage.getItem("recipes")) || [];
+            recipes.splice(index, 1);
+            localStorage.setItem("recipes", JSON.stringify(recipes));
+            Recipes();
+        }
+
+        addBtn.addEventListener("click", () => {
+            const title = document.getElementById("title").value.trim();
+            const ingredients = document.getElementById("ingredients").value.trim();
+            const instructions = document.getElementById("instructions").value.trim();
+
+            const recipes = JSON.parse(localStorage.getItem("recipes")) || [];
+            recipes.push({ title, ingredients, instructions });
+            localStorage.setItem("recipes", JSON.stringify(recipes));
+
+            document.getElementById("title").value = "";
+            document.getElementById("ingredients").value = "";
+            document.getElementById("instructions").value = "";
+
+            Recipes();
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let n = 145
+      let sum = 0;
+      let num = n;
+      while (n > 0) {
+        let r = n % 10;
+        sum = sum + r * r * r;
+        n = parseInt(n / 10);
+      }
+      if (num == sum) {
+        console.log("armstrong number");
+      } else {
+        console.log("not armstrong number");
+      }
+    </script>
+  </body>
+</html>
+<!-- int sum=0;
+    int temp=n;  
+    //  n=153 store in riminder
+    while(n>0){
+        // 1.153>0
+        //2. (n=15>0)
+        // 3. 1>0
+        r=n%10;
+        // 1.r=153%10=15.3 so 3 is riminder r=3;
+        // 2. r=15%10=1.5 r=5
+        // 3. r=1%10=0.1 r=1;
+        sum=sum+(r*r*r);
+        //1. sum=0+(3*3*3)=27;
+        // 2.sum=27+5*3=125=152
+        // 3. sum=152+(1*3)=153;
+        n=n/10; 
+        // 1.n=153/10 =15.3; n=15
+        // 2. n=15/10=1.5 n=1
+        // 3. n=1/10=0.1 n=0
+
+    }
+    if(temp==sum){
+        // 153==153
+        cout<<"armstrong number "<<endl;
+    }else{
+        cout<<"not armstrong "<<endl;
+    }
+} -->

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <input type="text" id="name" name="" placeholder="customer name" />
+    <br /><br />
+    <input type="number" id="contact" name="" placeholder="contact number" />
+    <br /><br />
+    <input type="number" id="bno" name="" placeholder="bill number" />
+    <br /><br />
+    <input type="date" id="date" name="" placeholder="d/m/y" />
+    <br /><br />
+    <h1>Fruits</h1>
+    <b><label>Apple :</label></b>
+    <input type="text" value="200" name="" id="aple" />
+    <input type="number" placeholder="quentity" name="" id="aqunty" />
+    <br /><br />
+
+    <b><label>kiwi :</label></b>
+    <input type="text" value="300" name="" id="kiw" />
+    <input type="number" placeholder="quentity" name="" id="kqunty" />
+    <br /><br />
+
+    <label for="">customer name :<span id="cname"></span></label> <br /><br />
+    <label for="">contact number :<span id="cnum"></span></label><br /><br />
+    <label for="">bill number :<span id="billno"></span></label><br /><br />
+    <label for="">date :<span id="dmy"></span></label><br /><br />
+
+    <label for="">Apple price :<span id="aprice"></span></label><br /><br />
+    <label for="">kiwi price :<span id="kprice"></span></label><br /><br />
+    <label for="">total :<span id="total"></span></label><br /><br />
+    <label for="">GST bill (18%):<span id="gst"></span></label> <br /><br />
+    <label for="">total with gst:<span id="gsttotal"></span></label>
+    <br /><br />
+
+    <button onclick="bill()">Bill</button>
+
+    <script>
+      function bill() {
+        let name = document.querySelector("#name").value;
+        document.querySelector("#cname").innerHTML = name;
+
+        let contact = document.querySelector("#contact").value;
+        document.querySelector("#cnum").innerHTML = contact;
+
+        let billno = document.querySelector("#bno").value;
+        document.querySelector("#billno").innerHTML = billno;
+
+        let date = document.querySelector("#date").value;
+        document.querySelector("#dmy").innerHTML = date;
+
+        let Apple = document.querySelector("#aple").value;
+        let quan = document.querySelector("#aqunty").value;
+        let Appletotal = (document.querySelector("#aprice").innerHTML =
+          Apple * quan);
+
+        let kiwi = document.querySelector("#kiw").value;
+        let quantity = document.querySelector("#kqunty").value;
+        let kiwitotal = (document.querySelector("#kprice").innerHTML =
+          kiwi * quantity);
+
+        let total = Appletotal + kiwitotal;
+        document.querySelector("#total").innerHTML = total;
+
+        let GSTamount = total * 0.18;
+        document.querySelector("#gst").innerHTML = GSTamount;
+
+        let totalgst = total + GSTamount;
+        document.querySelector("#gsttotal").innerHTML = totalgst;
+      }
+    </script>
+  </body>
+</html>

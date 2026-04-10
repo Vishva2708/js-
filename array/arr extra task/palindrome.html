@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let arr = [1, 2, 1, 2, 1];
+      let palindrome = true;
+
+      for (let i = 0; i < arr.length; i++) {
+        if (arr[i]!==arr[arr.length-i-1]) {
+          palindrome = false;
+          break;
+        }
+      }
+      if (palindrome) {
+        console.log("palindrome");
+      } else {
+        console.log("not palindrome");
+      }
+    </script>
+  </body>
+</html>

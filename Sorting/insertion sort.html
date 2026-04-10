@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    let a=[67,45,60,53,19]
+     
+    for(let i=1;i<a.length;i++){
+      let key=a[i];
+      j=i-1;
+
+      while(a[j]>key){
+        a[j+1]=a[j]
+        j--
+      }
+      a[j+1]=key
+    }
+    console.log(a);
+  </script>
+</body>
+</html>

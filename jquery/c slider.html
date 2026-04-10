@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Owl Carousel Example</title>
+
+    <!-- jQuery -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+      integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+
+    <!-- Owl Carousel CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css"
+      integrity="sha512-tS3S5qG0BlhnQROyJXvNjeEM4UpMXHrQfTGmbQ1gKmelCxlSEBUaxhRBj/EFTzpbP4RVSrpEikbmdJobCvhE3g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css"
+      integrity="sha512-odf5bDkeKkXTOpQH4Oa9BxYksT6Ey9q5t1K0uD8kZTKG5qcvPa4kA8S2+EMOq69HHTnFTGHm4cMdZfUj5Z3r0A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Owl Carousel JS -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"
+      integrity="sha512-bPs7Ae6pVvhOSiIcyUClR7/q2OAsRiovw4vAkX+zJbw3ShAeeqezq50RIIcIURq7Oa20rW2n2q+fyXBNcU9lrw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+
+    <style>
+      .owl-dots {
+        text-align: center;
+        margin-top: 10px;
+      }
+
+      .owl-dot {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        margin: 5px;
+        border-radius: 50%;
+        background: red;
+      }
+
+      .owl-dot.active {
+        background: #000;
+      }
+      .item {
+        background-color: red;
+        height: 200px;
+        width: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      img {
+        height: 200px;
+        width: 200px;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="owl-carousel owl-theme">
+      <div class="item">
+        <img
+          src="https://images.hindustantimes.com/img/2021/02/12/1600x900/136062939_429613574857374_6162940674773616111_n_1613141214662_1613141234825.jpg"
+        />
+      </div>
+      <div class="item">
+        <img
+          src="https://images.lifestyleasia.com/wp-content/uploads/sites/7/2024/12/09150830/rohit-saraf.jpg"
+        />
+      </div>
+      <div class="item">
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRX8Rm8gX-vbTEcu0B9AuC1liZLX9aTCXetSA&s"
+        />
+      </div>
+      <div class="item">
+        <img
+          src="https://www.hindustantimes.com/ht-img/img/2025/04/17/1600x900/Parth_Samthaan_1714486222764_1744885139692.jpg"
+        />
+      </div>
+      <div class="item">
+        <img
+          src="https://staticimg.amarujala.com/assets/images/2022/05/18/paratha_1652878162.jpeg?q=80&w=480&dpr=2.6"
+        />
+      </div>
+      <div class="item">
+        <img
+          src="https://images.hindustantimes.com/img/2021/02/12/1600x900/136062939_429613574857374_6162940674773616111_n_1613141214662_1613141234825.jpg"
+        />
+      </div>
+      <div class="item">
+        <img
+          src="https://staticimg.amarujala.com/assets/images/2022/05/18/paratha_1652878162.jpeg?q=80&w=480&dpr=2.6"
+        />
+      </div>
+      <div class="item">
+        <img
+          src="https://images.hindustantimes.com/img/2021/02/12/1600x900/136062939_429613574857374_6162940674773616111_n_1613141214662_1613141234825.jpg"
+        />
+      </div>
+      <div class="item">
+        <img
+          src="https://images.hindustantimes.com/img/2021/02/12/1600x900/136062939_429613574857374_6162940674773616111_n_1613141214662_1613141234825.jpg"
+        />
+      </div>
+      <div class="item">
+        <img
+          src="https://images.hindustantimes.com/img/2021/02/12/1600x900/136062939_429613574857374_6162940674773616111_n_1613141214662_1613141234825.jpg"
+        />
+      </div>
+    </div>
+    <script>
+      $(".owl-carousel").owlCarousel({
+        loop: true,
+        margin: 10,
+        nav: true,
+        dotClass: true,
+        autoplay: true,
+        responsive: {
+          0: {
+            items: 1,
+          },
+          600: {
+            items: 3,
+          },
+          1000: {
+            items: 5,
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

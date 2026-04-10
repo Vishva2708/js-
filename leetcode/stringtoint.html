@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let string = "478";
+      let res = 0;
+
+      //0<2
+      for (let i = 0; i < string.length; i++) {
+        //  s[0] = 4
+        let digit = parseInt(string[i]);
+        res = res* 10 + digit;
+      }
+      console.log(string.length);
+      console.log("Converted Number:", res); // 4
+    </script>
+  </body>
+</html>

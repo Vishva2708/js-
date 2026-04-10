@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mouse to Key</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <style>
+    .main {
+      display: none;
+      background: blue;
+      color: white;
+      padding: 20px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<button id="btn">Click</button>
+
+<div class="main">Fake keypress triggered this!</div>
+
+<script>
+  $(document).on("keypress", function () {
+    $(".main").toggle();
+  });
+
+  $("#btn").click(function () {
+    let e = $.Event("keypress");
+    e.which = 65; // 'A' key
+    $(document).trigger(e);
+  });
+</script>
+
+</body>
+</html>

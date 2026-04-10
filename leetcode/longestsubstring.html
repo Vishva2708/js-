@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let no = "abcabcbb";
+      let count = 0;
+
+      for (let i = 0; i < no.length; i++) {
+        let temp = true;
+        for (let j = 0; j < i; j++) {
+          if (no[i] == no[j]) {
+            temp = false;
+          }
+        }
+        if (temp == true) {
+          console.log(no[i]);
+          count++
+        }
+      }
+      console.log(count);
+    </script>
+  </body>
+</html>

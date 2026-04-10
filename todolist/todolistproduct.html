@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <input type="text" id="naming" />
+    <button id="add">ADD</button>
+    <ul id="user"></ul>
+
+    <script>
+      let addbtn = document.getElementById("add");
+      addbtn.addEventListener("click", (event) => {
+        let namelist = JSON.parse(localStorage.getItem("name")) || [];
+        let num = document.getElementById("naming").value;
+        namelist.push(num);
+        localStorage.setItem("name", JSON.stringify(namelist));
+
+        let list = document.getElementById("user");
+        list.innerHTML = "";
+
+        namelist.forEach((el) => {
+          let li = document.createElement("li");
+          li.innerHTML = `
+        <h4>${el}</h4>`;
+
+          let del = document.createElement('button');
+          del.innerText = "delete";
+          del.addEventListener("click", () => {
+            let i = namelist.indexOf(el);
+
+            namelist.splice(i, 1);
+            localStorage.setItem("name", JSON.stringify(namelist));
+            list.removeChild(li);
+          });
+        list.appendChild(li);
+        li.appendChild(del);
+      });
+        });
+    </script>
+  </body>
+</html>

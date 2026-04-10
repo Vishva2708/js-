@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Login Form Validation</title>
+  </head>
+  <body>
+    <h2>Login Form</h2>
+
+    <form id="loginForm">
+      <label>Email:</label><br />
+      <input type="email" id="email" required /><br /><br />
+
+      <label>Password:</label><br />
+      <input type="password" id="password" required /><br /><br />
+
+      <button type="submit">Login</button>
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+      const form = document.getElementById("loginForm");
+      const message = document.getElementById("message");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value.trim();
+
+        // Save data to local storage
+        localStorage.setItem("userEmail", email);
+        localStorage.setItem("userPassword", password);
+
+        message.textContent = "Login successful. Data saved to local storage.";
+        message.style.color = "green";
+
+        form.reset();
+      });
+    </script>
+  </body>
+</html>

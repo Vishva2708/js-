@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      /*let fruit = "this is a fruit"
+      let f = fruit.split(" ");
+      f.sort();
+      console.log(f);*/
+
+      let fruit = "this is a fruit";
+      let f = fruit.split(" ");
+
+      for (let i = 0; i < f.length; i++) {
+        for (let j = 0; j < f.length - 1 - i; j++) {
+          if (f[j] > f[j + 1]) {
+            let swap = f[j];
+            f[j] = f[j + 1];
+            f[j + 1] = swap;
+          }
+        }
+      }
+      console.log(f);
+      console.log(f.join(" "));
+
+     
+    </script>
+  </body>
+</html>

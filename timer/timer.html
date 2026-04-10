@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="counter">
+      <button id="start">Start</button>
+      <button id="stop">Stop</button>
+      <!-- <button id="restart">Restart</button> -->
+    </div>
+
+    <script>
+      let addbtn = document.getElementById("start");
+        let counter = 0;
+         interval = setInterval(function () {
+          counter++;
+          console.log(`Counter: ${counter}`);
+          if (counter >= 5) {
+            clearInterval(interval); 
+          }
+          counter.map((el)=>{
+            <p>${el}</p>
+          })
+        }, 1000); 
+    </script>
+  </body>
+</html>

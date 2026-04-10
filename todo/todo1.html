@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <input type="text" name="username" placeholder="username" id="naming">
+  <button id="add">ADD</button>
+  <ul id="user"></ul>
+
+  <script>
+    let btn=document.getElementById("add")
+    btn.addEventListener("click",()=>{
+      let namelist=JSON.parse(localStorage.getItem("name"))||[]
+      let name=document.getElementById("naming").value
+      namelist.push(name)
+        localStorage.setItem("name",JSON.stringify(namelist))
+
+        let list=document.getElementById("user")
+        list.innerHTML=""
+
+        let nam=document.getElementById("naming").value=""
+
+        namelist.forEach((el)=>{
+          let li=document.createElement("li")
+          li.innerHTML=`<h4>${el}</h4>`;
+
+          let del=document.createElement("button")
+          del.innerText="Delete";
+          del.addEventListener("click",()=>{
+            let i=namelist.indexOf(el)
+            namelist.splice(i,1)
+            list.removeChild(li)
+          })
+          let edit=document.createElement("button")
+          edit.innerText="Edit"
+          edit.addEventListener("click",()=>{
+            let i=namelist.indexOf(el)
+            console.log(i)
+
+            let newname=prompt("enter new value",el)
+            namelist[i]=newname
+            localStorage.setItem("name",JSON.stringify(namelist))
+            li.innerText=newname          
+          })
+          li.appendChild(edit)
+          li.appendChild(del)
+          list.appendChild(li)
+        })
+          })
+
+  </script>
+</body>
+</html>

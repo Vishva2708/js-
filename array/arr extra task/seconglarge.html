@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let arr = [10, 20, 30, 50, 90, 76,100];
+      let large = 0;
+      let slarge = 0;
+
+      for (let i = 0; i < arr.length; i++) {
+        if (arr[i] > large) {
+          slarge = large;
+          large = arr[i];
+        } else if (arr[i] > slarge && arr[i] !== large) {
+          slarge = arr[i];
+        }
+      }
+
+      console.log("Second Largest:", slarge); // Output: 76
+    </script>
+  </body>
+</html>

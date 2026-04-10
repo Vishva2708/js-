@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let student = {
+        name: "vishu",
+        age: 20,
+        grade: "a",
+      };
+      let student2 = {
+        name: "bhatt",
+        age: 21,
+        grade: "b",
+      };
+
+      student.email = "bhattvishva09@gmail.com";
+      delete student.grade;
+      console.log(student);
+      console.log(student.age);
+      let res = student.hasOwnProperty("name");
+      console.log(res);
+      let merge = { student, ...student2 };
+      console.log(merge);
+
+      let kin = Object.keys(student);
+      console.log(kin);
+
+      let free = Object.freeze(student);
+      free.name = "hyy";
+      console.log(free);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Toggle on Click or Key</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<style>
+  .main {
+    background-color: #007bff;
+    color: white;
+    padding: 30px;
+    margin-top: 20px;
+    border-radius: 12px;
+    width: 300px;
+  }
+  button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #28a745;
+    color: white;
+  }
+</style>
+</head>
+<body>
+
+<button id="btn">Click for key</button>
+
+<div class="main">
+  Lorem ipsum dolor sit amet consectetur adipisicing elit.
+</div>
+
+<script>
+$(document).ready(function () {
+  $("#btn").click(function () {
+    $(this).focus();
+    $(".main").toggle();  // toggle on click too
+  });
+
+  $("#btn").keydown(function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      $(".main").toggle();
+    }
+  });
+});
+</script>
+
+</body>
+</html>

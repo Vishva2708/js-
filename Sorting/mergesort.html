@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // Merge two sorted halves arr[left..mid] and arr[mid+1..right]
+      function merge(arr, left, mid, right) {
+        var n1 = mid - left + 1;
+        var n2 = right - mid;
+
+        // temporary arrays
+        var leftArr = new Array(n1);
+        var rightArr = new Array(n2);
+
+        for (var i = 0; i < n1; i++) {
+          leftArr[i] = arr[left + i];
+        }
+        for (var j = 0; j < n2; j++) {
+          rightArr[j] = arr[mid + 1 + j];
+        }
+
+        var i = 0;
+        var j = 0;
+        var k = left;
+        //merge krva while use thyo
+        while (i < n1 && j < n2) {
+          if (leftArr[i] <= rightArr[j]) {
+            arr[k] = leftArr[i];
+            i++;
+          } else {
+            arr[k] = rightArr[j];
+            j++;
+          }
+          k++;
+        }
+
+        while (i < n1) {
+          arr[k] = leftArr[i];
+          i++;
+          k++;
+        }
+        while (j < n2) {
+          arr[k] = rightArr[j];
+          j++;
+          k++;
+        }
+      }
+
+      function mergeSort(arr, left, right) {
+        if (left<right){ 
+        let mid =Math.floor ((left+right)/2)
+        mergeSort(arr, left, mid);
+        mergeSort(arr, mid + 1, right);
+        
+        merge(arr, left, mid, right);
+      }
+    }
+      // Example:
+      var arr = [38, 27, 43, 3, 9, 82, 10];
+      mergeSort(arr, 0, arr.length - 1);
+      console.log(arr);
+      // arr is now sorted in place
+    </script>
+  </body>
+</html>

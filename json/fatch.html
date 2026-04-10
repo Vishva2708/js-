@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movie Filter App</title>
+  </head>
+  <body>
+    <div class="con"></div>
+    <script>
+      let pro = document.querySelector(".con");
+      fetch("product.json")
+        .then((res) => res.json())
+        .then(data=>display(data))
+
+          function display(movies) {
+            pro.innerHTML = "";
+            movies.forEach((movie) => {
+              let card = document.createElement("div");
+              card.innerHTML = `
+              <img src="${movie.image}">
+              <h3>title:${movie.title}</h3>
+              <h4>id:${movie.id}</h4>
+              <h5>language:${movie.language}</h5>`;
+              pro.appendChild(card);
+            });
+          display(data)
+          }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let a=[1,2,3,4,5,6]
+        let target=4;
+        let ind=-1
+        let left=0,right=a.length-1;
+
+        while(left<=right){
+            let mid=Math.floor((left+right)/2)
+            if(a[mid]==target){
+                ind=mid
+                break;
+            }
+            else if(a[mid]<target){
+                left=mid+1
+            }
+            else{
+                right=mid-1
+            }
+        }
+        console.log(ind);
+    </script>
+</body>
+</html>

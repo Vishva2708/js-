@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      /* function removeElement(nums, val) {
+        let k = 0;
+
+        for (let i = 0; i < nums.length; i++) {
+          if (nums[i] !== val) {
+            nums[k] = nums[i]; // Overwrite value at k
+            k++;
+          }
+        }
+        return k;
+      }*/
+      function removeElement(nums, val) {
+        let k = 0; // yeh track karega next position for non-val elements
+
+        for (let j = 0; j < nums.length; j++) {
+          if (nums[j] !== val) {
+            nums[k] = nums[j];
+            k++;
+          }
+        }
+
+        return i;
+      }
+
+      // Example:
+      /*let nums = [3, 2, 2, 3];
+      let val = 3;
+      let k = removeElement(nums, val);
+
+      console.log("k =", k); // Output: 2
+      console.log("Updated nums =", nums.slice(0, k)); // Output: [2, 2] */
+    </script>
+  </body>
+</html>

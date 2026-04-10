@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let user = [
+        {
+          id: 1,
+          name: "test",
+          con: 1478,
+          age: 15,
+        },
+        {
+          id: 2,
+          name: "test",
+          con: 1478,
+          age: 27,
+        },
+        {
+          id: 3,
+          name: "test",
+          con: 1478,
+          age: 22,
+        },
+      ];
+      user.map((u) => console.log(u));
+     let f=user.filter((us)=>us.age>20)
+     console.log(f);
+    </script>
+  </body>
+</html>

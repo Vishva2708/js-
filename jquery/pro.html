@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <!-- Include jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f2f2f2;
+        padding: 20px;
+      }
+      .movie-card {
+        background-color: white;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 15px;
+        margin: 10px;
+        width: 200px;
+        display: inline-block;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Movies List</h1>
+
+    <div id="movies-container"></div>
+
+    <script>
+      let products = [
+        { name: "clothes", price: "$121", rate: 4.6 },
+        { name: "electronics", price: "$1021", rate: 5 },
+        { name: "clothes", price: "$128", rate: 4.2 },
+      ];
+
+      $(document).ready(function () {
+        products.forEach(function (product) {
+          let card = $('<div class="movie-card"></div>');
+          card.html(`
+            <h4>Name: ${product.name}</h4>
+            <h4>Price: ${product.price}</h4>
+            <h4>Rate: ${product.rate}</h4>
+          `);
+          $('#movies-container').append(card);
+        });
+      });
+    </script>
+  </body>
+</html>
